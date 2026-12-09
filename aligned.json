@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "ownership": {
+    "lab-record-amber": "lab-tenant-amber",
+    "lab-record-blue": "lab-tenant-blue"
+  },
+  "assignments": [
+    {
+      "actor": "lab-ada",
+      "tenant": "lab-tenant-amber",
+      "roles": [
+        "lab-reviewer"
+      ]
+    },
+    {
+      "actor": "lab-ada",
+      "tenant": "lab-tenant-blue",
+      "roles": [
+        "lab-approver"
+      ]
+    },
+    {
+      "actor": "lab-bea",
+      "tenant": "lab-tenant-blue",
+      "roles": [
+        "lab-review-specialist"
+      ]
+    }
+  ],
+  "policies": {
+    "policy-v1": {
+      "lab-reviewer": [
+        "summary_view",
+        "record_review"
+      ],
+      "lab-approver": [
+        "record_approve"
+      ]
+    },
+    "policy-v2": {
+      "lab-reviewer": [
+        "summary_view"
+      ],
+      "lab-approver": [
+        "record_approve"
+      ],
+      "lab-review-specialist": [
+        "record_review"
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "lab-change",
+      "actor": "lab-ada",
+      "context_tenant": "lab-tenant-amber",
+      "resource": "lab-record-amber",
+      "action": "record_review",
+      "policy_version": "policy-v1",
+      "observed": "allow"
+    },
+    {
+      "id": "lab-boundary",
+      "actor": "lab-ada",
+      "context_tenant": "lab-tenant-amber",
+      "resource": "lab-record-blue",
+      "action": "record_approve",
+      "policy_version": "policy-v1",
+      "observed": "deny"
+    },
+    {
+      "id": "lab-new-scope",
+      "actor": "lab-bea",
+      "context_tenant": "lab-tenant-blue",
+      "resource": "lab-record-blue",
+      "action": "record_review",
+      "policy_version": "policy-v2",
+      "observed": "allow"
+    }
+  ]
+}
