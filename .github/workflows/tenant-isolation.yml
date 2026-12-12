@@ -1,0 +1,23 @@
+name: Hosted tenant evidence checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tenant-evidence:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out reviewed main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run project test suite
+        run: python3 -m unittest discover -v
+      - name: Check historical gate and integrity controls
+        run: python3 ci_verify.py
