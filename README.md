@@ -1,6 +1,10 @@
 # Tenant Isolation Evidence Lab
 
-Audit **historical, fictional application authorization decisions** against tenant ownership, tenant-scoped role assignments, and the role-policy version recorded for each event. This is an offline evidence and change-review exercise, not a request generator, web service, cloud identity scanner, or tool for reproducing a vulnerability.
+Audit **historical, fictional application authorization decisions** against tenant ownership, tenant-scoped role assignments, and the role-policy version recorded for each event. This is a local and hosted CI evidence and change-review exercise, not a request generator, web service, cloud identity scanner, or tool for reproducing a vulnerability.
+
+## GitHub-hosted verification
+
+[Verified GitHub Actions run](https://github.com/KALAISELVISENTHILKUMAR/tenant-isolation-evidence-lab/actions/runs/48934764237): the aligned sample passed despite two advisory version changes, the recorded overgrant and undergrant were flagged, and a deliberately incorrect integrity pin was rejected without a report. The workflow runs on trusted `main` only (on push or manual dispatch) using checked-in fictional fixtures. View the job summary to inspect the controls, or run `python3 ci_verify.py` in the repository locally. This does not test an application or monitor an environment; do not commit actual tenant records.
 
 ## Run the two demos
 
@@ -52,7 +56,7 @@ python3 demo_stream.py
 
 For CI, send one UTF-8 JSON Lines record per check with exactly
 {"request_id":"build-1","model":{...}}. The model is the existing JSON
-document accepted by the file CLI (a health observation for GitOps). Use
+tenant-evidence document accepted by the file CLI. Use
 1–64 ASCII letters, numbers, dots, underscores or hyphens for the request ID.
 The record limit is 128 KiB including the newline. The process emits and flushes
 one JSON decision per record: pass, block, or invalid. Valid results include a
